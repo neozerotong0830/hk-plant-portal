@@ -1,0 +1,568 @@
+import type { EngineeringCategory, MachineTypeDef } from '../types/domain';
+
+export const CATEGORY_META: Record<
+  EngineeringCategory,
+  { code: EngineeringCategory; label: string; fullLabel: string; color: string; bg: string; ink: string }
+> = {
+  BP: {
+    code: 'BP',
+    label: '大口徑鑽孔樁',
+    fullLabel: '大口徑鑽孔樁 (BP)',
+    color: '#191919',
+    bg: '#FFFA00',
+    ink: '#191919',
+  },
+  DTH: {
+    code: 'DTH',
+    label: '潛孔錘',
+    fullLabel: '潛孔錘 (DTH)',
+    color: '#D95B00',
+    bg: '#D95B00',
+    ink: '#FFFFFF',
+  },
+  SI: {
+    code: 'SI',
+    label: '探土',
+    fullLabel: '探土 (SI)',
+    color: '#0082A8',
+    bg: '#0082A8',
+    ink: '#FFFFFF',
+  },
+  General: {
+    code: 'General',
+    label: '一般',
+    fullLabel: '一般 (General)',
+    color: '#4D4D4D',
+    bg: '#4D4D4D',
+    ink: '#FFFFFF',
+  },
+};
+
+export const MACHINE_CATALOG: MachineTypeDef[] = [
+  // ===================== BP 大口徑鑽孔樁 (13 類) =====================
+  {
+    id: 'BP-AC',
+    code: 'AC',
+    displayCode: 'AC',
+    name: '風機',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'compressor',
+    defaultModels: ['Atlas Copco XRXS 1275', 'Ingersoll Rand XHP1170', 'Airman PDSJ1000S'],
+    specKeys: ['額定風量', '工作壓力', '儲氣缸檢驗編號', '噪音等級'],
+  },
+  {
+    id: 'BP-OS',
+    code: 'OS',
+    displayCode: 'OS',
+    name: '磨樁機',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: false,
+    supportsMeter: true,
+    archetype: 'drill-rig',
+    defaultModels: ['Leffer VRM 3000', 'Bauer BV 2500', 'Mitsui MTO-2500'],
+    specKeys: ['最大套管直徑', '額定扭力', '起拔力', '配套動力站型號'],
+  },
+  {
+    id: 'BP-CC',
+    code: 'CC',
+    displayCode: 'CC',
+    name: '履帶式吊機',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'crane',
+    defaultModels: ['Kobelco CKE2500G-2', 'Hitachi Sumitomo SCX1500A-3', 'Liebherr HS 8100 HD'],
+    specKeys: ['最大吊重', '主臂長度', '主鋼纜直徑', 'Form 3 檢驗週期'],
+  },
+  {
+    id: 'BP-GE',
+    code: 'GE',
+    displayCode: 'GE',
+    name: '柴油發電機',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'generator',
+    defaultModels: ['Denyo DCA-500SPK', 'Denyo DCA-300SPK', 'Cummins C550D5'],
+    specKeys: ['額定輸出功率', '電壓 / 頻率', '油箱容量', '環保排放等級'],
+  },
+  {
+    id: 'BP-RCD',
+    code: 'RCD',
+    displayCode: 'RCD',
+    name: '反循環鑽機',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: false,
+    supportsMeter: true,
+    archetype: 'drill-rig',
+    defaultModels: ['Wirth PBA 936', 'Tone RPD-180', 'Bauer RCD 300'],
+    specKeys: ['最大鑽孔直徑', '最大鑽深', '回轉扭力', '鑽桿規格'],
+  },
+  {
+    id: 'BP-RCDPP',
+    code: 'RCDPP',
+    displayCode: 'RCDPP',
+    name: '反循環鑽機動力站',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'powerpack',
+    defaultModels: ['Wirth PP-420', 'Bauer HPP-380', 'Custom CAT-C15 HPU'],
+    specKeys: ['液壓系統流量', '最高工作油壓', '油箱容量', '冷卻方式'],
+  },
+  {
+    id: 'BP-SC',
+    code: 'SC',
+    displayCode: 'SC',
+    name: '服務吊機',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'crane',
+    defaultModels: ['Kobelco CKS800', 'IHI CCH700-3', 'Sumitomo SCX550E'],
+    specKeys: ['額定吊重', '臂長配置', '安全載荷指示器', '履帶板寬度'],
+  },
+  {
+    id: 'BP-OSP',
+    code: 'OSP',
+    displayCode: 'OSP',
+    name: '磨樁機動力站',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'powerpack',
+    defaultModels: ['Leffer PP-320', 'Bauer HPP-280', 'Mitsui HPU-300'],
+    specKeys: ['主泵輸出流量', '最高液壓壓力', '液壓油型號', '隔音箱等級'],
+  },
+  {
+    id: 'BP-EX',
+    code: 'EX',
+    displayCode: 'EX',
+    name: '挖掘機',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'excavator',
+    defaultModels: ['Caterpillar 336 GC', 'Komatsu PC300-8M0', 'Hitachi ZX350H-5G'],
+    specKeys: ['工作重量', '鏟斗容量', '最大挖掘深度', '破碎錘油路'],
+  },
+  {
+    id: 'BP-KDW',
+    code: 'KDW',
+    displayCode: 'KDW',
+    name: '柴油電焊機',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'generator',
+    defaultModels: ['Denyo DLW-400LSW', 'Shindaiwa DGW400DM', 'Miller Big Blue 500'],
+    specKeys: ['額定焊接電流', '雙人焊輸出', '輔助交流電源', '防觸電裝置'],
+  },
+  {
+    id: 'BP-AWP',
+    code: 'AWP',
+    displayCode: 'AWP',
+    name: '高空工作台',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'loader',
+    defaultModels: ['JLG 600S', 'Genie S-65 XC', 'Haulotte HA20 RTJ'],
+    specKeys: ['最大作業高度', '平台安全載荷', '水平伸展距離', '傾斜警報保護'],
+  },
+  {
+    id: 'BP-HL',
+    code: 'HL',
+    displayCode: 'HL',
+    name: '滑移裝載機',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'loader',
+    defaultModels: ['Bobcat S650', 'Caterpillar 262D3', 'Case SV280B'],
+    specKeys: ['額定載重量', '傾翻載荷', '液壓輔件快換', '作業寬度'],
+  },
+  {
+    id: 'BP-ES',
+    code: 'ES',
+    displayCode: 'ES',
+    name: '儲能系統',
+    category: 'BP',
+    usesHyphen: false,
+    supportsEngine: false,
+    supportsMeter: true,
+    archetype: 'ess',
+    defaultModels: ['Ampd Enertainer 400', 'Powin BESS-500K', 'CAT XES240'],
+    specKeys: ['電池總容量', '峰值輸出功率', '充電輸入介面', '消防溫控系統'],
+  },
+
+  // ===================== DTH 潛孔錘 (9 類) =====================
+  {
+    id: 'DTH-TD',
+    code: 'TD',
+    displayCode: 'TD',
+    name: '小型履帶鑽機',
+    category: 'DTH',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'drill-rig',
+    defaultModels: ['Comacchio MC 15', 'Klemm KR 806-3GS', 'Casagrande C6 XP-2'],
+    specKeys: ['適用孔徑範圍', '推進力 / 起拔力', '最大扭力', '集塵系統配置'],
+  },
+  {
+    id: 'DTH-P',
+    code: 'P',
+    displayCode: 'P',
+    name: '大型履帶鑽機',
+    category: 'DTH',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'drill-rig',
+    defaultModels: ['Bauer BG 39', 'Soilmec SR-95', 'Sany SR360R'],
+    specKeys: ['最大鑽孔直徑', '動力頭扭力', '工作重量', '機桅高度'],
+  },
+  {
+    id: 'DTH-HH',
+    code: 'HH',
+    displayCode: 'HH',
+    name: '液壓打樁錘',
+    category: 'DTH',
+    usesHyphen: false,
+    supportsEngine: false,
+    supportsMeter: true,
+    archetype: 'hammer',
+    defaultModels: ['Junttan HHK 16S', 'IHC S-150', 'BSP CX110'],
+    specKeys: ['錘芯重量', '最大衝擊能量', '打擊頻率', '消音罩配置'],
+  },
+  {
+    id: 'DTH-HHPP',
+    code: 'HHPP',
+    displayCode: 'HHPP',
+    name: '液壓打樁錘動力站',
+    category: 'DTH',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'powerpack',
+    defaultModels: ['Junttan 15CCU', 'IHC PPU-450', 'BSP HPU-360'],
+    specKeys: ['液壓輸出功率', '工作油壓', '液壓油箱容積', '遙控系統'],
+  },
+  {
+    id: 'DTH-DTEX',
+    code: 'DTEX',
+    displayCode: 'DTEX',
+    name: '挖掘機',
+    category: 'DTH',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'excavator',
+    defaultModels: ['Komatsu PC200-10M0', 'Caterpillar 320 GX', 'Kobelco SK210LC-10'],
+    specKeys: ['工作重量', '額定功率', '抓斗 / 錘頭管路', '履帶寬度'],
+  },
+  {
+    id: 'DTH-PR',
+    code: 'PR',
+    displayCode: 'PR',
+    name: '打樁機',
+    category: 'DTH',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'drill-rig',
+    defaultModels: ['Junttan PMx28', 'Nippon Sharyo DH658', 'Liebherr LRB 355'],
+    specKeys: ['最大樁長', '導架最大負荷', '主捲揚拉力', '底盤工作重'],
+  },
+  {
+    id: 'DTH-VH',
+    code: 'VH',
+    displayCode: 'VH',
+    name: '震動錘',
+    category: 'DTH',
+    usesHyphen: false,
+    supportsEngine: false,
+    supportsMeter: true,
+    archetype: 'hammer',
+    defaultModels: ['ICE 815C', 'PVE 40VM', 'Muller MS-32 HFV'],
+    specKeys: ['偏心矩', '最大離心力', '振動頻率', '液壓夾頭夾緊力'],
+  },
+  {
+    id: 'DTH-VHPP',
+    code: 'VHPP',
+    displayCode: 'VH / VHPP',
+    name: '震動錘動力站',
+    category: 'DTH',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'powerpack',
+    defaultModels: ['ICE 660 Power Pack', 'PVE 700 Power Pack', 'Muller MS-500 HPU'],
+    specKeys: ['驅動流量', '最大系統壓力', '柴油箱容量', '防漏油托盤'],
+  },
+  {
+    id: 'DTH-SL',
+    code: 'SL',
+    displayCode: 'SL',
+    name: '靜壓植樁機',
+    category: 'DTH',
+    usesHyphen: false,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'hammer',
+    defaultModels: ['Giken Silent Piler F201', 'Giken Eco 700S', 'Tosa Press 150'],
+    specKeys: ['最大壓入力', '最大拔樁力', '適用鋼板樁型號', '壓樁速度'],
+  },
+
+  // ===================== SI 探土 (11 類，含連字號 -) =====================
+  {
+    id: 'SI-SD',
+    code: 'SD',
+    displayCode: 'SD',
+    name: '立軸岩芯鑽機',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'si-drill',
+    defaultModels: ['Tone TEL-100', 'Koken OE-2L', 'YBM YSO-1'],
+    specKeys: ['最大鑽探深度', '立軸轉速範圍', '給進行程', '岩芯管規格'],
+  },
+  {
+    id: 'SI-HDC',
+    code: 'HDC',
+    displayCode: 'HDC',
+    name: '水平定向鑽機',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'si-drill',
+    defaultModels: ['Vermeer D24x40 S3', 'Ditch Witch JT30', 'Koken HDS-80'],
+    specKeys: ['最大回拖力', '旋轉扭力', '導向儀頻率', '鑽桿長度'],
+  },
+  {
+    id: 'SI-DAC',
+    code: 'DAC',
+    displayCode: 'DAC',
+    name: '風機',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'compressor',
+    defaultModels: ['Airman PDS185S', 'Atlas Copco XAS 188', 'Denyo DIS-180LB'],
+    specKeys: ['額定排氣量', '額定壓力', '壓力容器證書號', '防噪外罩'],
+  },
+  {
+    id: 'SI-AFP',
+    code: 'AFP',
+    displayCode: 'AFP',
+    name: '氣泡泵',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: false,
+    supportsMeter: false,
+    archetype: 'pump',
+    defaultModels: ['Koken AFP-40', 'Tone Foam-25', 'YBM AF-30'],
+    specKeys: ['注入流量', '最高工作壓力', '氣源需求', '重量'],
+  },
+  {
+    id: 'SI-BP',
+    code: 'BP',
+    displayCode: 'BP',
+    name: '泥漿泵',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'pump',
+    defaultModels: ['Koken MG-15H', 'Tone NAS-3B', 'BW-250 泥漿泵'],
+    specKeys: ['額定排水量', '最大泵壓', '進出水口徑', '柱塞行程'],
+  },
+  {
+    id: 'SI-DG',
+    code: 'DG',
+    displayCode: 'DG',
+    name: '柴油發電機',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'generator',
+    defaultModels: ['Denyo DCA-45LSK', 'Airman SDG45S', 'Denyo DCA-25ESK'],
+    specKeys: ['額定輸出', '電壓 / 相數', '噪音值 (7m)', '連續運轉時數'],
+  },
+  {
+    id: 'SI-GG',
+    code: 'GG',
+    displayCode: 'GG',
+    name: '汽油發電機',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: true,
+    supportsMeter: false,
+    archetype: 'generator',
+    defaultModels: ['Honda EU70is', 'Honda EG6500CXS', 'Yamaha EF6300iSE'],
+    specKeys: ['額定輸出功率', '交流輸出電壓', '燃油箱容積', '淨重'],
+  },
+  {
+    id: 'SI-LED',
+    code: 'LED',
+    displayCode: 'LED',
+    name: '輕型電鑽機',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: false,
+    supportsMeter: false,
+    archetype: 'si-drill',
+    defaultModels: ['Hilti DD 350-CA', 'Shibuya TS-405', 'Koken Mini-E15'],
+    specKeys: ['額定功率', '供電電壓', '最大取芯直徑', '主機淨重'],
+  },
+  {
+    id: 'SI-LTM',
+    code: 'LTM',
+    displayCode: 'LTM',
+    name: '輕型運載車',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'loader',
+    defaultModels: ['Morooka MST-300VD', 'Yanmar C30R-3', 'Kubota KC110HR-4'],
+    specKeys: ['最大載重', '爬坡能力', '橡膠履帶寬度', '接地比壓'],
+  },
+  {
+    id: 'SI-HM',
+    code: 'HM',
+    displayCode: 'HM',
+    name: '液壓攪拌機',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: false,
+    supportsMeter: false,
+    archetype: 'pump',
+    defaultModels: ['ChemGrout CG-550', 'Koken HM-200', 'Tone GM-150'],
+    specKeys: ['攪拌桶容積', '最高轉速', '液壓驅動需求', '出漿口徑'],
+  },
+  {
+    id: 'SI-WP',
+    code: 'WP',
+    displayCode: 'WP',
+    name: '高壓水泵',
+    category: 'SI',
+    usesHyphen: true,
+    supportsEngine: true,
+    supportsMeter: true,
+    archetype: 'pump',
+    defaultModels: ['Koken WP-120', 'Maruyama MS615', 'CAT Pumps 3535'],
+    specKeys: ['額定揚程 / 壓力', '最大流量', '驅動馬力', '進水管徑'],
+  },
+
+  // ===================== General 一般 (2 類) =====================
+  {
+    id: 'GEN-EVHL',
+    code: 'EVHL',
+    displayCode: 'EVHL',
+    name: '滑移裝載機',
+    category: 'General',
+    usesHyphen: false,
+    supportsEngine: false,
+    supportsMeter: true,
+    archetype: 'loader',
+    defaultModels: ['Bobcat S7X 電動版', 'XCMG XC7-SR08E', 'LiuGong 385BE'],
+    specKeys: ['電池容量', '額定載重量', '連續作業續航', '快充時間'],
+  },
+  {
+    id: 'GEN-EVEX',
+    code: 'EVEX',
+    displayCode: 'EVEX',
+    name: '挖掘機',
+    category: 'General',
+    usesHyphen: false,
+    supportsEngine: false,
+    supportsMeter: true,
+    archetype: 'excavator',
+    defaultModels: ['Volvo ECR25 Electric', 'Sany SY19E', 'Caterpillar 301.9 Electric'],
+    specKeys: ['工作重量', '電池總容量', '續航時數', '零排放室內作業'],
+  },
+];
+
+export const MACHINE_TYPE_MAP = Object.fromEntries(MACHINE_CATALOG.map((t) => [t.id, t]));
+
+const MULTI_WORD_BRANDS = [
+  'Hitachi Sumitomo',
+  'Atlas Copco',
+  'Ingersoll Rand',
+  'Nippon Sharyo',
+  'Ditch Witch',
+  'CAT Pumps',
+  'Giken Silent Piler',
+];
+
+/**
+ * Split a combined "Manufacturer Model" string into separate { brand, model }.
+ */
+export function splitBrandAndModel(raw: string): { brand: string; model: string } {
+  const s = (raw || '').trim();
+  if (!s) return { brand: '', model: '' };
+  for (const b of MULTI_WORD_BRANDS) {
+    if (s.toLowerCase().startsWith(`${b.toLowerCase()} `)) {
+      return { brand: b, model: s.slice(b.length).trim() };
+    }
+  }
+  const spaceIdx = s.indexOf(' ');
+  if (spaceIdx > 0) {
+    const first = s.slice(0, spaceIdx).trim();
+    const rest = s.slice(spaceIdx + 1).trim();
+    // Avoid splitting pure model codes like "BW-250 泥漿泵"
+    if (/^[A-Z]{2,3}-\d+/i.test(first)) {
+      return { brand: '標準原廠', model: s };
+    }
+    return { brand: first, model: rest };
+  }
+  return { brand: '標準原廠', model: s };
+}
+
+/**
+ * Normalize legacy machine records where `model` still includes the leading brand prefix.
+ */
+export function normalizeMachineBrandModel<T extends { brand: string; model: string }>(item: T): T {
+  const rawModel = (item.model || '').trim();
+  const rawBrand = (item.brand || '').trim();
+  if (!rawModel) return item;
+
+  for (const b of MULTI_WORD_BRANDS) {
+    if (rawModel.toLowerCase().startsWith(`${b.toLowerCase()} `)) {
+      return { ...item, brand: b, model: rawModel.slice(b.length).trim() };
+    }
+  }
+  if (rawBrand && rawModel.toLowerCase().startsWith(`${rawBrand.toLowerCase()} `)) {
+    return { ...item, brand: rawBrand, model: rawModel.slice(rawBrand.length).trim() };
+  }
+  if (!rawBrand) {
+    const split = splitBrandAndModel(rawModel);
+    return { ...item, brand: split.brand, model: split.model };
+  }
+  return item;
+}
+
+export function formatMachineCode(typeDef: MachineTypeDef, seq: number): string {
+  const numStr = String(seq).padStart(2, '0');
+  return typeDef.usesHyphen ? `${typeDef.code}-${numStr}` : `${typeDef.code}${numStr}`;
+}

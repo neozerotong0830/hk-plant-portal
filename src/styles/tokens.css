@@ -1,0 +1,204 @@
+/* ==========================================================================
+   ENDFIELD DESIGN SYSTEM — Live-Audited Design Tokens (tokens.css)
+   Reverse-engineered directly from https://endfield.gryphline.com/zh-tw
+   Default: High-Key Industrial White ("light") — matching #operator/#gameplay/#notice
+   Alternate: Cinematic Obsidian Dark ("dark") — matching #lore/#information/footer
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  /* --- High-Key Architectural Surfaces (Primary Official Website Polarity) --- */
+  --ef-bg-canvas: #ffffff;
+  --ef-bg-surface: #fafafa;
+  --ef-bg-subtle: #f2f2f2;
+  --ef-bg-muted: #ededed;
+  --ef-bg-active: #e5e5e5;
+  --ef-bg-block: #d9d9d9;
+  --ef-bg-elevated: #ffffff;
+  --ef-bg-recessed: #f3f3f3;
+  --ef-bg-glass: rgba(255, 255, 255, 0.92);
+  --ef-bg-overlay: rgba(0, 0, 0, 0.55);
+
+  /* --- Structural Hairlines & Technical Rules --- */
+  --ef-border-subtle: #e6e6e6;
+  --ef-border-default: #d9d9d9;
+  --ef-border-strong: #bfbfbf;
+  --ef-border-ink: #191919;
+  --ef-grid-line: rgba(25, 25, 25, 0.05);
+
+  /* --- Ink & Typography Contrast --- */
+  --ef-ink-primary: #191919;
+  --ef-ink-heading: #141414;
+  --ef-ink-secondary: #4d4d4d;
+  --ef-ink-muted: #808080;
+  --ef-ink-bracket: #999999;
+  --ef-ink-inverse: #ffffff;
+
+  /* --- Signature Endfield Volt Yellow & Accents --- */
+  --ef-signal: #fffa00;
+  --ef-signal-play: #fdfd1f;
+  --ef-signal-glow: #fff000;
+  --ef-signal-tint: #fffc73;
+  --ef-signal-ink: #191919;
+  --ef-signal-text: #7a6d00;
+  --ef-signal-soft: rgba(255, 250, 0, 0.28);
+
+  /* --- Signature CMYK/RGB Chromatic Micro-Bar --- */
+  --ef-chroma-magenta: #ff00f0;
+  --ef-chroma-pink: #ff1aac;
+  --ef-chroma-yellow: #fffa00;
+  --ef-chroma-mint: #00ffa2;
+
+  /* --- Tactical Dark Controls (Used even on Light Canvas!) --- */
+  --ef-ctrl-dark: #383838;
+  --ef-ctrl-dark-hover: #484848;
+  --ef-ctrl-dark-active: #282828;
+  --ef-ctrl-stripe: #424242;
+  --ef-ctrl-disabled: #888888;
+  --ef-ctrl-dark-ink: #eeeeee;
+
+  /* --- Lore Capsule Tokens --- */
+  --ef-capsule-bg: #131315;
+  --ef-capsule-border: #35373c;
+  --ef-capsule-stripe: #1f1f22;
+
+  /* --- Semantic Telemetry Status --- */
+  --ef-protocol: #0082a8;
+  --ef-hazard: #d95b00;
+  --ef-danger: #d92d20;
+  --ef-nominal: #15803d;
+
+  /* --- Stripes & Shadows (Flat-first, ultra-clean elevation) --- */
+  --ef-hatch-line: rgba(25, 25, 25, 0.14);
+  --ef-shadow-card: 0 0 8px rgba(0, 0, 0, 0.12);
+  --ef-shadow-sidebar: 0 0 18px rgba(0, 0, 0, 0.10);
+  --ef-shadow-float: 0 14px 36px rgba(0, 0, 0, 0.16);
+
+  /* --- Data Visualization Tokens (Light High-Key) --- */
+  --ef-chart-primary: #191919;
+  --ef-chart-accent: #fffa00;
+  --ef-chart-accent-stroke: #c4b800;
+  --ef-chart-secondary: #00a86b;
+  --ef-chart-tertiary: #e600d6;
+  --ef-chart-neutral: #bfbfbf;
+  --ef-chart-track: #e6e6e6;
+  --ef-chart-grid: rgba(25, 25, 25, 0.12);
+  --ef-chart-area: rgba(25, 25, 25, 0.08);
+}
+
+[data-theme="dark"] {
+  /* --- Cinematic Obsidian Surfaces (#lore, #information, footer) --- */
+  --ef-bg-canvas: #000000;
+  --ef-bg-surface: #101010;
+  --ef-bg-subtle: #161618;
+  --ef-bg-muted: #1f1f22;
+  --ef-bg-active: #2a2a2e;
+  --ef-bg-block: #35373c;
+  --ef-bg-elevated: #19191c;
+  --ef-bg-recessed: #0a0a0c;
+  --ef-bg-glass: rgba(16, 16, 16, 0.90);
+  --ef-bg-overlay: rgba(0, 0, 0, 0.78);
+
+  /* --- Structural Hairlines & Technical Rules --- */
+  --ef-border-subtle: rgba(255, 255, 255, 0.10);
+  --ef-border-default: rgba(255, 255, 255, 0.18);
+  --ef-border-strong: #35373c;
+  --ef-border-ink: #ffffff;
+  --ef-grid-line: rgba(255, 255, 255, 0.045);
+
+  /* --- Ink & Typography Contrast --- */
+  --ef-ink-primary: #ffffff;
+  --ef-ink-heading: #ffffff;
+  --ef-ink-secondary: #c4c7ce;
+  --ef-ink-muted: #8a8f98;
+  --ef-ink-bracket: #6f747d;
+  --ef-ink-inverse: #141414;
+
+  /* --- Signature Endfield Volt Yellow & Accents --- */
+  --ef-signal: #fffa00;
+  --ef-signal-play: #fdfd1f;
+  --ef-signal-glow: #fff000;
+  --ef-signal-tint: #fffc73;
+  --ef-signal-ink: #191919;
+  --ef-signal-text: #fffa00;
+  --ef-signal-soft: rgba(255, 250, 0, 0.14);
+
+  /* --- Signature CMYK/RGB Chromatic Micro-Bar --- */
+  --ef-chroma-magenta: #ff00f0;
+  --ef-chroma-pink: #ff1aac;
+  --ef-chroma-yellow: #fffa00;
+  --ef-chroma-mint: #00ffa2;
+
+  /* --- Tactical Controls --- */
+  --ef-ctrl-dark: #383838;
+  --ef-ctrl-dark-hover: #4c4c4c;
+  --ef-ctrl-dark-active: #282828;
+  --ef-ctrl-stripe: #454545;
+  --ef-ctrl-disabled: #555555;
+  --ef-ctrl-dark-ink: #f0f0f0;
+
+  /* --- Lore Capsule Tokens --- */
+  --ef-capsule-bg: #131315;
+  --ef-capsule-border: #35373c;
+  --ef-capsule-stripe: #1f1f22;
+
+  /* --- Semantic Telemetry Status --- */
+  --ef-protocol: #00d4ff;
+  --ef-hazard: #ff7a1a;
+  --ef-danger: #ff453a;
+  --ef-nominal: #00ffa2;
+
+  /* --- Stripes & Shadows --- */
+  --ef-hatch-line: rgba(255, 255, 255, 0.14);
+  --ef-shadow-card: 0 0 12px rgba(0, 0, 0, 0.45);
+  --ef-shadow-sidebar: 0 0 24px rgba(0, 0, 0, 0.60);
+  --ef-shadow-float: 0 18px 46px rgba(0, 0, 0, 0.68);
+
+  /* --- Data Visualization Tokens (Dark Cinema) --- */
+  --ef-chart-primary: #f0f2f5;
+  --ef-chart-accent: #fffa00;
+  --ef-chart-accent-stroke: #fffa00;
+  --ef-chart-secondary: #00ffa2;
+  --ef-chart-tertiary: #ff00f0;
+  --ef-chart-neutral: #6f747d;
+  --ef-chart-track: #26272c;
+  --ef-chart-grid: rgba(255, 255, 255, 0.14);
+  --ef-chart-area: rgba(240, 242, 245, 0.10);
+}
+
+:root {
+  /* --- Typography Stack (Mapped to Live Novecento / Gilroy / Source Han Sans TC) --- */
+  --ef-font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --ef-font-display: 'Space Grotesk', 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+  --ef-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* --- Disciplined Type Scale --- */
+  --ef-text-display: clamp(2.1rem, 3.8vw, 3.25rem);
+  --ef-text-heading: 1.5rem;     /* 24px */
+  --ef-text-body: 0.9375rem;     /* 15px */
+  --ef-text-sm: 0.8125rem;       /* 13px */
+
+  /* --- Exact Geometry Contrast System --- */
+  --ef-radius-sharp: 0px;
+  --ef-radius-btn: 2px;
+  --ef-radius-btn-hover: 6px;
+  --ef-radius-tab: 4px;
+  --ef-radius-card: 8px;
+  --ef-radius-pill: 9999px;
+
+  /* --- Touch Targets (Mobile App Ready) --- */
+  --ef-touch-min: 44px;
+
+  /* --- Snappy Mechanical Motion --- */
+  --ef-ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+  --ef-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ef-dur-fast: 160ms;
+  --ef-dur-base: 220ms;
+  --ef-dur-reveal: 420ms;
+
+  /* --- Z-Index Layers --- */
+  --ef-z-rail: 70;
+  --ef-z-header: 60;
+  --ef-z-modal: 100;
+  --ef-z-toast: 140;
+}
